@@ -1,0 +1,8 @@
+{
+  "name": "tulkinov.d-pki-openssl-analyzer",
+  "version": "1.0.0",
+  "description": "Cross-platform web application for PKI analysis using OpenSSL commands",
+  "scripts": {
+    "start": "vercel dev"
+  }
+}

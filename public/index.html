@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKI OpenSSL Analyzer — Тулкинов Даврон</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🛡️</span>
+                <span class="logo-text">PKI Analyzer</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#task">Задачи</a></li>
+                <li><a href="#pki-info">PKI</a></li>
+                <li><a href="#cert">Сертификат</a></li>
+                <li><a href="#csr">CSR</a></li>
+                <li><a href="#ca">CA</a></li>
+                <li><a href="#commands">Команды</a></li>
+                <li><a href="#trust">Цепочка</a></li>
+                <li><a href="#results">Результаты</a></li>
+                <li><a href="#theory">Теория</a></li>
+                <li><a href="#about">Об авторе</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <!-- Section: Home -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1 class="main-title">PKI OpenSSL Analyzer</h1>
+                <p class="subtitle">"Анализ инфраструктуры открытых ключей с помощью OpenSSL"</p>
+                <p class="author-tag">Автор: <strong>Тулкинов Даврон</strong></p>
+                <div class="hero-description">
+                    Веб-приложение демонстрирует работу инфраструктуры открытых ключей, структуру цифровых сертификатов, роль центра сертификации и основные команды OpenSSL для анализа PKI.
+                </div>
+                <div class="hero-buttons">
+                    <a href="#pki-info" class="btn btn-primary">Анализ PKI</a>
+                    <a href="#cert" class="btn btn-secondary">Структура сертификата</a>
+                    <a href="#commands" class="btn btn-secondary">OpenSSL команды</a>
+                    <a href="#trust" class="btn btn-secondary">Цепочка доверия</a>
+                    <a href="#guide" class="btn btn-outline">Инструкция</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Task Statement -->
+        <section id="task" class="card-section">
+            <h2 class="section-title">Постановка задачи</h2>
+            <div class="card card-full">
+                <p>Задачей проекта является разработка веб-приложения для анализа инфраструктуры открытых ключей и демонстрации основных операций OpenSSL, применяемых при работе с ключами, сертификатами, CSR-запросами и цепочками доверия.</p>
+                <div class="task-list-container">
+                    <h3>Задачи проекта:</h3>
+                    <ul class="styled-list">
+                        <li><span>1</span> Изучить структуру инфраструктуры открытых ключей</li>
+                        <li><span>2</span> Рассмотреть назначение открытых и закрытых ключей</li>
+                        <li><span>3</span> Показать структуру цифрового сертификата</li>
+                        <li><span>4</span> Продемонстрировать создание CSR-запроса</li>
+                        <li><span>5</span> Объяснить роль центра сертификации</li>
+                        <li><span>6</span> Показать основные команды OpenSSL</li>
+                        <li><span>7</span> Реализовать визуальную проверку цепочки доверия</li>
+                        <li><span>8</span> Подготовить результаты анализа и инструкцию пользователя</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: PKI Infrastructure -->
+        <section id="pki-info" class="card-section">
+            <h2 class="section-title">Инфраструктура открытых ключей PKI</h2>
+            <div class="card card-full">
+                <p class="theory-intro">PKI — это система, включающая набор правил, компонентов и технологий для управления цифровыми сертификатами и криптографическими ключами. Она используется для подтверждения подлинности участников обмена данными, защиты соединений и проверки электронной подписи.</p>
+                
+                <div class="pki-grid">
+                    <div class="pki-card">
+                        <div class="pki-card-icon">🏛️</div>
+                        <h4>CA</h4>
+                        <p>Certification Authority, центр сертификации</p>
+                    </div>
+                    <div class="pki-card">
+                        <div class="pki-card-icon">📋</div>
+                        <h4>RA</h4>
+                        <p>Registration Authority, регистрационный центр</p>
+                    </div>
+                    <div class="pki-card">
+                        <div class="pki-card-icon">📜</div>
+                        <h4>Certificate</h4>
+                        <p>Цифровой сертификат</p>
+                    </div>
+                    <div class="pki-card">
+                        <div class="pki-card-icon">🔑</div>
+                        <h4>Public Key</h4>
+                        <p>Открытый ключ</p>
+                    </div>
+                    <div class="pki-card">
+                        <div class="pki-card-icon">🔒</div>
+                        <h4>Private Key</h4>
+                        <p>Закрытый ключ</p>
+                    </div>
+                    <div class="pki-card">
+                        <div class="pki-card-icon">🚫</div>
+                        <h4>CRL</h4>
+                        <p>Список отозванных сертификатов</p>
+                    </div>
+                    <div class="pki-card">
+                        <div class="pki-card-icon">⚡</div>
+                        <h4>OCSP</h4>
+                        <p>Протокол проверки статуса</p>
+                    </div>
+                </div>
+
+                <div class="visual-scheme">
+                    <h3>Визуальная схема процесса</h3>
+                    <div class="scheme-container">
+                        <div class="scheme-node">User</div>
+                        <div class="scheme-arrow">→</div>
+                        <div class="scheme-node">CSR</div>
+                        <div class="scheme-arrow">→</div>
+                        <div class="scheme-node">RA</div>
+                        <div class="scheme-arrow">→</div>
+                        <div class="scheme-node">CA</div>
+                        <div class="scheme-arrow">→</div>
+                        <div class="scheme-node">Certificate</div>
+                        <div class="scheme-arrow">→</div>
+                        <div class="scheme-node">Verification</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Certificate Structure -->
+        <section id="cert" class="card-section">
+            <h2 class="section-title">Структура цифрового сертификата</h2>
+            <div class="grid-2col">
+                <div class="card">
+                    <h3>Анализ сертификата</h3>
+                    <div class="form-group">
+                        <label for="certInput">Пример сертификата (PEM):</label>
+                        <textarea id="certInput" rows="8" readonly>-----BEGIN CERTIFICATE-----
+MIID...EXAMPLE...CERTIFICATE...TULKINOV.D
+MIIEtjCCAp6gAwIBAgIUAbpXzW7WpX...
+...
+-----END CERTIFICATE-----</textarea>
+                    </div>
+                    <button id="btnAnalyzeCert" class="btn btn-primary btn-full">Анализировать сертификат</button>
+                    <p class="hint-text">💡 В реальной практике применяется: <code>openssl x509 -in cert.crt -text -noout</code></p>
+                </div>
+                <div class="card" id="certDetailsContainer" style="display: none;">
+                    <h3>Результаты анализа</h3>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Поле</th>
+                                    <th>Значение</th>
+                                </tr>
+                            </thead>
+                            <tbody id="certTableBody">
+                                <!-- Filled by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="field-explanations" id="fieldExplanations">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Keys and CSR -->
+        <section id="csr" class="card-section">
+            <h2 class="section-title">Генерация ключей и CSR</h2>
+            <div class="grid-2col">
+                <div class="card">
+                    <h3>Параметры запроса</h3>
+                    <div class="form-group">
+                        <label for="keyType">Тип ключа:</label>
+                        <select id="keyType">
+                            <option value="rsa2048">RSA 2048 бит</option>
+                            <option value="rsa4096">RSA 4096 бит</option>
+                            <option value="ec256">EC (prime256v1)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="csrCN">Common Name (CN):</label>
+                        <input type="text" id="csrCN" placeholder="example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="csrO">Organization (O):</label>
+                        <input type="text" id="csrO" placeholder="My Company">
+                    </div>
+                    <div class="form-group">
+                        <label for="csrC">Country (C):</label>
+                        <input type="text" id="csrC" placeholder="UZ">
+                    </div>
+                    <div class="form-group">
+                        <label for="csrEmail">Email:</label>
+                        <input type="email" id="csrEmail" placeholder="admin@example.uz">
+                    </div>
+                    <div class="button-group">
+                        <button id="btnShowKeyCmd" class="btn btn-secondary">Команда ключа</button>
+                        <button id="btnShowCSRCmd" class="btn btn-secondary">Команда CSR</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Команды OpenSSL</h3>
+                    <div id="cmdOutput" class="terminal-block">
+                        <div class="terminal-header">
+                            <span>openssl-cli</span>
+                            <button class="copy-btn" onclick="copyCommand()">Копировать</button>
+                        </div>
+                        <code id="terminalText"># Выберите параметры и нажмите кнопку</code>
+                    </div>
+                    <div id="csrProfile" class="csr-profile" style="display: none;">
+                        <h4>CSR Профиль:</h4>
+                        <ul id="csrProfileList"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: CA Simulation -->
+        <section id="ca" class="card-section">
+            <h2 class="section-title">Центр сертификации CA</h2>
+            <div class="card card-full">
+                <p>Процесс выпуска сертификата в имитационной модели CA:</p>
+                <div class="ca-workflow">
+                    <div class="workflow-step" id="step1">
+                        <div class="step-num">1</div>
+                        <div class="step-text">Создание CSR</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step" id="step2">
+                        <div class="step-num">2</div>
+                        <div class="step-text">Передача в CA</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step" id="step3">
+                        <div class="step-num">3</div>
+                        <div class="step-text">Проверка данных</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step" id="step4">
+                        <div class="step-num">4</div>
+                        <div class="step-text">Выпуск сертификата</div>
+                    </div>
+                </div>
+                <div class="ca-controls">
+                    <button id="btnCAStart" class="btn btn-primary">Начать процесс (CSR)</button>
+                    <button id="btnCASubmit" class="btn btn-secondary" disabled>Передать в CA</button>
+                    <button id="btnCAIssue" class="btn btn-secondary" disabled>Выпустить сертификат</button>
+                </div>
+                <div id="caResult" class="ca-result-card" style="display: none;">
+                    <h3>Выпущенный сертификат (Demo)</h3>
+                    <div class="cert-view">
+                        <p><strong>Subject:</strong> <span id="issuedSubject"></span></p>
+                        <p><strong>Issuer:</strong> Demo Root CA</p>
+                        <p><strong>Serial:</strong> <span id="issuedSerial"></span></p>
+                        <p><strong>Validity:</strong> <span id="issuedFrom"></span> - <span id="issuedTo"></span></p>
+                        <p><strong>Status:</strong> <span class="status-badge valid">Valid</span></p>
+                    </div>
+                    <p class="hint-text">Учебная модель для понимания принципа выпуска сертификатов.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: OpenSSL Commands -->
+        <section id="commands" class="card-section">
+            <h2 class="section-title">OpenSSL команды</h2>
+            <div class="commands-grid">
+                <!-- Command 1 -->
+                <div class="cmd-card">
+                    <h5>Генерация RSA-ключа</h5>
+                    <div class="terminal-block mini">
+                        <code>openssl genrsa -out private.key 2048</code>
+                        <button class="copy-btn-icon" title="Копировать">📋</button>
+                    </div>
+                    <p>Создает закрытый RSA ключ длиной 2048 бит.</p>
+                </div>
+                <!-- Command 2 -->
+                <div class="cmd-card">
+                    <h5>Извлечение открытого ключа</h5>
+                    <div class="terminal-block mini">
+                        <code>openssl rsa -in private.key -pubout -out public.key</code>
+                        <button class="copy-btn-icon" title="Копировать">📋</button>
+                    </div>
+                    <p>Экспортирует открытый компонент из закрытого ключа.</p>
+                </div>
+                <!-- Command 3 -->
+                <div class="cmd-card">
+                    <h5>Создание CSR</h5>
+                    <div class="terminal-block mini">
+                        <code>openssl req -new -key private.key -out request.csr</code>
+                        <button class="copy-btn-icon" title="Копировать">📋</button>
+                    </div>
+                    <p>Формирует запрос на получение сертификата.</p>
+                </div>
+                <!-- Command 4 -->
+                <div class="cmd-card">
+                    <h5>Просмотр CSR</h5>
+                    <div class="terminal-block mini">
+                        <code>openssl req -in request.csr -text -noout</code>
+                        <button class="copy-btn-icon" title="Копировать">📋</button>
+                    </div>
+                    <p>Выводит содержимое CSR в текстовом виде.</p>
+                </div>
+                <!-- Command 5 -->
+                <div class="cmd-card">
+                    <h5>Просмотр сертификата</h5>
+                    <div class="terminal-block mini">
+                        <code>openssl x509 -in cert.crt -text -noout</code>
+                        <button class="copy-btn-icon" title="Копировать">📋</button>
+                    </div>
+                    <p>Показывает детали сертификата X.509.</p>
+                </div>
+                <!-- Command 6 -->
+                <div class="cmd-card">
+                    <h5>Проверка сертификата</h5>
+                    <div class="terminal-block mini">
+                        <code>openssl verify -CAfile ca.crt cert.crt</code>
+                        <button class="copy-btn-icon" title="Копировать">📋</button>
+                    </div>
+                    <p>Проверяет подпись сертификата с помощью CA.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Trust Chain -->
+        <section id="trust" class="card-section">
+            <h2 class="section-title">Цепочка доверия</h2>
+            <div class="card card-full">
+                <div class="trust-viz">
+                    <div class="trust-node" id="nodeRoot">Root CA</div>
+                    <div class="trust-link"></div>
+                    <div class="trust-node" id="nodeInt">Intermediate CA</div>
+                    <div class="trust-link"></div>
+                    <div class="trust-node" id="nodeCert">Server Cert</div>
+                    <div class="trust-link"></div>
+                    <div class="trust-node user-node">User Browser</div>
+                </div>
+                
+                <div class="trust-checker">
+                    <h3>Симулятор проверки</h3>
+                    <div class="checker-grid">
+                        <label><input type="checkbox" id="chkRoot" checked> Root CA в хранилище</label>
+                        <label><input type="checkbox" id="chkInt" checked> Intermediate CA доступен</label>
+                        <label><input type="checkbox" id="chkValid" checked> Срок действия валиден</label>
+                    </div>
+                    <button id="btnVerifyChain" class="btn btn-primary">Проверить цепочку</button>
+                    <div id="chainStatus" class="status-msg"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Analysis Results -->
+        <section id="results" class="card-section">
+            <h2 class="section-title">Результаты анализа</h2>
+            <div class="card card-full">
+                <div class="results-header">
+                    <div class="stat">Успешно: <span id="statSuccess">0</span></div>
+                    <div class="stat">Ошибок: <span id="statError">0</span></div>
+                    <button id="btnClearResults" class="btn btn-outline btn-sm">Очистить</button>
+                </div>
+                <div class="results-log" id="resultsLog">
+                    <div class="log-empty">Журнал пуст. Выполните операции для фиксации результатов.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: User Guide -->
+        <section id="guide" class="card-section">
+            <h2 class="section-title">Инструкция пользователя</h2>
+            <div class="card card-full">
+                <div class="guide-steps">
+                    <div class="guide-step">
+                        <h5>Шаг 1</h5>
+                        <p>Изучите теорию и компоненты PKI в соответствующих разделах.</p>
+                    </div>
+                    <div class="guide-step">
+                        <h5>Шаг 2</h5>
+                        <p>Проанализируйте структуру сертификата в разделе "Сертификат".</p>
+                    </div>
+                    <div class="guide-step">
+                        <h5>Шаг 3</h5>
+                        <p>Сгенерируйте команды для ключей и CSR, указав свои данные.</p>
+                    </div>
+                    <div class="guide-step">
+                        <h5>Шаг 4</h5>
+                        <p>Пройдите симуляцию выпуска сертификата центром сертификации (CA).</p>
+                    </div>
+                    <div class="guide-step">
+                        <h5>Шаг 5</h5>
+                        <p>Проверьте цепочку доверия с различными параметрами.</p>
+                    </div>
+                    <div class="guide-step">
+                        <h5>Шаг 6</h5>
+                        <p>Зафиксируйте результаты в журнале для формирования отчета.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Theory -->
+        <section id="theory" class="card-section">
+            <h2 class="section-title">Теория</h2>
+            <div class="theory-grid">
+                <div class="theory-item">
+                    <h4>Что такое OpenSSL</h4>
+                    <p>Набор инструментов и библиотек для работы с криптографией, сертификатами, TLS/SSL и инфраструктурой открытых ключей.</p>
+                </div>
+                <div class="theory-item">
+                    <h4>Что такое PKI</h4>
+                    <p>Обеспечивает управление ключами и сертификатами для безопасного обмена данными.</p>
+                </div>
+                <div class="theory-item">
+                    <h4>Что такое сертификат</h4>
+                    <p>Цифровой документ, связывающий открытый ключ с личностью владельца (Subject).</p>
+                </div>
+                <div class="theory-item">
+                    <h4>Что такое CSR</h4>
+                    <p>Certificate Signing Request — запрос, содержащий открытый ключ и данные о владельце, отправляемый в CA.</p>
+                </div>
+                <div class="theory-item">
+                    <h4>Что такое CA</h4>
+                    <p>Центр сертификации, доверенная сторона, которая проверяет данные и подписывает сертификаты.</p>
+                </div>
+                <div class="theory-item">
+                    <h4>Цепочка доверия</h4>
+                    <p>Иерархия сертификатов, позволяющая проверить подлинность конечного сертификата через промежуточные к корневому.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: About -->
+        <section id="about" class="card-section">
+            <h2 class="section-title">Об авторе</h2>
+            <div class="card card-full about-card">
+                <div class="about-info">
+                    <h3>Тулкинов Даврон</h3>
+                    <p>Автор веб-приложения <strong>PKI OpenSSL Analyzer</strong>, разработанного в рамках индивидуального проекта по информационной безопасности.</p>
+                    <p>Проект направлен на популяризацию знаний о криптографии и инфраструктуре открытых ключей среди студентов и ИТ-специалистов.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-val">2026</span>
+                        <span class="stat-label">Год проекта</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-val">100%</span>
+                        <span class="stat-label">Client-side</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 PKI OpenSSL Analyzer | <strong>Автор: Тулкинов Даврон</strong></p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
